@@ -1,6 +1,12 @@
 # Muhammad Abdullah Iqbal — Personal Portfolio
 
+**Live Website:** [https://abdullahiqbal0995-droid.github.io/](https://abdullahiqbal0995-droid.github.io/)
+
 Responsive personal portfolio website for **Muhammad Abdullah Iqbal** (University of Karachi BSCS student & Aspiring DevOps Engineer), built with semantic HTML5, modern CSS3, and vanilla ES6+ JavaScript using a **Midnight Navy**, **Electric Blue**, and **Cyan** design system.
+
+- **Portfolio:** [https://abdullahiqbal0995-droid.github.io/](https://abdullahiqbal0995-droid.github.io/)
+- **LinkedIn:** [https://www.linkedin.com/in/muhammadabdullahiqbal/](https://www.linkedin.com/in/muhammadabdullahiqbal/)
+- **GitHub:** [https://github.com/abdullahiqbal0995-droid](https://github.com/abdullahiqbal0995-droid)
 
 ## Project Structure
 
@@ -47,20 +53,16 @@ Open the folder in VS Code, right-click `index.html`, and select **Open with Liv
 ## Deployment Instructions
 
 ### 1. Deploy to GitHub Pages (Free & Recommended)
-1. Create a new public repository on GitHub (e.g., `portfolio` or `<username>.github.io` under `https://github.com/abdullahiqbal0995-droid`).
-2. Initialize Git and push your project files:
+This repository is deployed via GitHub Pages at **[https://abdullahiqbal0995-droid.github.io/](https://abdullahiqbal0995-droid.github.io/)**:
+1. Repository: `https://github.com/abdullahiqbal0995-droid/abdullahiqbal0995-droid.github.io`
+2. Push updates to `main`:
    ```bash
-   git init
    git add .
-   git commit -m "Initial portfolio release"
-   git branch -M main
-   git remote add origin https://github.com/abdullahiqbal0995-droid/portfolio.git
-   git push -u origin main
+   git commit -m "Update portfolio"
+   git push
    ```
-3. In your GitHub repository, go to **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then click **Save**.
-6. Your site will be live within 1–2 minutes at `https://abdullahiqbal0995-droid.github.io/portfolio/` (or `https://abdullahiqbal0995-droid.github.io/` if named `abdullahiqbal0995-droid.github.io`).
+3. Under **Settings → Pages**, **Source** is set to **Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. Live URL: `https://abdullahiqbal0995-droid.github.io/`.
 
 ### 2. Deploy to Vercel
 1. Install the Vercel CLI or connect your GitHub repo at [vercel.com](https://vercel.com).

@@ -182,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
       goal: "Aspiring DevOps Engineer",
       skills: ["Linux", "Bash", "Docker", "Docker Compose", "Git", "GitHub Actions", "Terraform", "AWS", "Python", "JavaScript", "C++", "SQL"],
       links: {
+        website: "https://abdullahiqbal0995-droid.github.io/",
         linkedin: "https://www.linkedin.com/in/muhammadabdullahiqbal/",
         github: "https://github.com/abdullahiqbal0995-droid",
       },
@@ -363,7 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
     projects: () =>
       `1) Automated Docker CI/CD Pipeline<br>2) Containerized Multi-Tier Web Stack<br>3) Linux Server Health &amp; Backup CLI<br><span style="color:#94a3b8">Scroll to #projects for architecture diagrams.</span>`,
     socials: () =>
-      `LinkedIn: <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;text-decoration:underline;">linkedin.com/in/muhammadabdullahiqbal</a><br>GitHub: <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;text-decoration:underline;">github.com/abdullahiqbal0995-droid</a>`,
+      `Website: <a href="https://abdullahiqbal0995-droid.github.io/" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;text-decoration:underline;">abdullahiqbal0995-droid.github.io</a><br>LinkedIn: <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;text-decoration:underline;">linkedin.com/in/muhammadabdullahiqbal</a><br>GitHub: <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;text-decoration:underline;">github.com/abdullahiqbal0995-droid</a>`,
     contrast: () => {
       applyContrastMode(!isHighContrast);
       return `Display contrast switched to <strong>${isHighContrast ? "HIGH CONTRAST" : "MIDNIGHT NAVY"}</strong>.`;
