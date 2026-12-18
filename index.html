@@ -3,770 +3,623 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Muhammad Abdullah Iqbal — University of Karachi BSCS student and aspiring DevOps Engineer specializing in Linux, Docker, CI/CD, and cloud automation." />
-  <meta name="theme-color" content="#060B19" />
-  <meta property="og:title" content="Muhammad Abdullah Iqbal | BSCS Student &amp; Aspiring DevOps Engineer" />
-  <meta property="og:description" content="University of Karachi BSCS student &amp; Aspiring DevOps Engineer specializing in Linux, Docker, CI/CD pipelines, and cloud automation." />
+  <meta name="description" content="Muhammad Abdullah Iqbal — Computer Science student at the University of Karachi and aspiring DevOps Engineer exploring cloud infrastructure, automation, and modern deployment workflows." />
+  <meta name="theme-color" content="#F6F4EF" />
+  <meta property="og:title" content="Muhammad Abdullah Iqbal — DevOps Engineer Portfolio" />
+  <meta property="og:description" content="I build systems that connect code to the cloud. University of Karachi BSCS student &amp; aspiring DevOps Engineer." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abdullahiqbal0995-droid.github.io/" />
   <link rel="canonical" href="https://abdullahiqbal0995-droid.github.io/" />
-  <title>Muhammad Abdullah Iqbal | BSCS Student &amp; Aspiring DevOps Engineer</title>
+  <title>Muhammad Abdullah Iqbal — DevOps Engineer</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Bar -->
+  <!-- Thin Top Reading Progress Rule -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Ambient Background Canvas & Grid -->
-  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <!-- Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#home" class="nav-brand" aria-label="Muhammad Abdullah Iqbal Home">
-        <span class="brand-bracket">&lt;</span><span class="brand-name">abdullah</span><span class="brand-dot">.devops</span><span class="brand-bracket">/&gt;</span>
+  <!-- Minimal Studio Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Muhammad Abdullah Iqbal Home">
+        <span class="brand-name">MUHAMMAD ABDULLAH IQBAL</span>
+        <span class="brand-role">DEVOPS ENGINEER</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#pipeline" class="nav-link">Workflow</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#expertise" class="nav-item">Expertise</a>
+        <a href="#about" class="nav-item">About</a>
+        <a href="#journey" class="nav-item">Journey</a>
+        <a href="#contact" class="nav-item">Contact</a>
       </nav>
 
-      <div class="nav-actions">
-        <div class="options-wrapper">
-          <button type="button" class="option-pill" id="optionsMenuBtn" aria-expanded="false" aria-controls="optionsPanel" title="Display &amp; Export Options">
-            <span class="option-dot" aria-hidden="true"></span>
-            <span>Options</span>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-
-          <div class="options-panel glass-card" id="optionsPanel" aria-hidden="true">
-            <div class="options-section">
-              <span class="options-label">Accent Palette</span>
-              <div class="palette-grid" role="group" aria-label="Choose accent palette">
-                <button type="button" class="palette-btn active" data-theme="cyan">
-                  <span class="swatch swatch-cyan"></span>Cyan
-                </button>
-                <button type="button" class="palette-btn" data-theme="emerald">
-                  <span class="swatch swatch-emerald"></span>Emerald
-                </button>
-                <button type="button" class="palette-btn" data-theme="cobalt">
-                  <span class="swatch swatch-cobalt"></span>Cobalt
-                </button>
-              </div>
-            </div>
-
-            <div class="options-section options-toggles">
-              <button type="button" class="option-row-btn" id="contrastToggle" aria-pressed="false">
-                <span>High Contrast Mode</span>
-                <span class="toggle-badge" id="contrastState">Off</span>
-              </button>
-              <button type="button" class="option-row-btn" id="motionToggle" aria-pressed="false">
-                <span>Background Motion</span>
-                <span class="toggle-badge" id="motionState">On</span>
-              </button>
-            </div>
-
-            <div class="options-section options-actions">
-              <button type="button" class="option-row-btn" id="printPortfolioBtn">
-                <span>Print / Save as PDF</span>
-                <span class="toggle-badge">PDF</span>
-              </button>
-              <button type="button" class="option-row-btn" id="exportJsonBtn">
-                <span>Download profile.json</span>
-                <span class="toggle-badge">JSON</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
-        </a>
-        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span>Menu</span>
+      </button>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-      <a href="#about" class="mobile-link">About &amp; Education</a>
-      <a href="#pipeline" class="mobile-link">DevOps Workflow</a>
-      <a href="#skills" class="mobile-link">Technical Stack</a>
-      <a href="#projects" class="mobile-link">Featured Projects</a>
-      <a href="#contact" class="mobile-link">Connect</a>
-      <div class="mobile-options">
-        <button type="button" class="option-pill" id="mobileContrastToggle" aria-pressed="false">High Contrast: Off</button>
-        <button type="button" class="option-pill" id="mobileMotionToggle" aria-pressed="false">Motion: On</button>
-        <button type="button" class="option-pill" id="mobilePrintBtn">Save PDF</button>
+  <!-- Full-Screen Editorial Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="container mobile-menu-inner">
+      <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <a href="#projects" class="mobile-nav-link"><span>01</span>Projects</a>
+        <a href="#expertise" class="mobile-nav-link"><span>02</span>Expertise</a>
+        <a href="#about" class="mobile-nav-link"><span>03</span>About</a>
+        <a href="#journey" class="mobile-nav-link"><span>04</span>Journey</a>
+        <a href="#contact" class="mobile-nav-link"><span>05</span>Contact</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+        <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
       </div>
-      <div class="mobile-palettes">
-        <button type="button" class="palette-btn active" data-theme="cyan"><span class="swatch swatch-cyan"></span>Cyan</button>
-        <button type="button" class="palette-btn" data-theme="emerald"><span class="swatch swatch-emerald"></span>Emerald</button>
-        <button type="button" class="palette-btn" data-theme="cobalt"><span class="swatch swatch-cobalt"></span>Cobalt</button>
-      </div>
-      <div class="mobile-socials">
-        <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
-        <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">LinkedIn</a>
-      </div>
-    </nav>
+    </div>
   </div>
 
-  <main>
-    <!-- Hero Section -->
-    <section id="home" class="hero section">
+  <main id="top">
+    <!-- ================================================================
+         01. HERO SECTION — Editorial Opening
+         ================================================================ -->
+    <section class="hero" aria-label="Introduction">
       <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-badge">
-            <span class="pulse-dot"></span>
-            <span>BSCS @ University of Karachi &bull; Open to DevOps Internships</span>
+        <div class="hero-left">
+          <div class="hero-meta-tag line-mask">
+            <span class="reveal-line">UNIVERSITY OF KARACHI &mdash; BSCS &bull; INFRASTRUCTURE &amp; AUTOMATION</span>
           </div>
 
-          <h1 class="hero-title">
-            Hi, I&apos;m <span class="gradient-text">Muhammad Abdullah Iqbal</span>
+          <h1 class="hero-headline">
+            <span class="line-mask"><span class="reveal-line delay-1">I build systems</span></span>
+            <span class="line-mask"><span class="reveal-line delay-2">that <em>connect</em></span></span>
+            <span class="line-mask"><span class="reveal-line delay-3">code to the cloud.</span></span>
           </h1>
 
-          <p class="hero-subtitle">
-            <span class="mono-prefix">$ role --focus=</span>
-            <span id="typedRole" class="typed-role">Aspiring DevOps Engineer</span><span class="cursor" aria-hidden="true">|</span>
+          <p class="hero-intro reveal-fade delay-4">
+            I am Muhammad Abdullah Iqbal, a Computer Science student at the University of Karachi,
+            exploring DevOps, cloud infrastructure, automation, and modern deployment workflows.
           </p>
 
-          <p class="hero-description">
-            Computer Science undergraduate at the <strong>University of Karachi</strong> building a strong foundation in
-            <strong>Linux systems</strong>, <strong>containerization</strong>, <strong>CI/CD pipelines</strong>, and
-            <strong>cloud automation</strong>. I bridge software engineering and reliable infrastructure.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore Projects</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-outline">
-              <span>Get in Touch</span>
-            </a>
+          <div class="hero-actions reveal-fade delay-5">
+            <a href="#projects" class="btn-editorial">EXPLORE MY WORK</a>
+            <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="link-quiet">GitHub &nearr;</a>
+            <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="link-quiet">LinkedIn &nearr;</a>
           </div>
 
-          <div class="hero-socials">
-            <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="social-pill">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="social-pill">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              <span>GitHub</span>
-            </a>
-          </div>
-
-          <div class="hero-telemetry">
-            <div class="telemetry-item">
-              <span class="telemetry-label">Education</span>
-              <strong>UoK BSCS</strong>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-label">Target Role</span>
-              <strong>DevOps Engineer</strong>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-label">Core Stack</span>
-              <strong>Linux &bull; Docker &bull; CI</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive DevOps Terminal -->
-        <div class="hero-terminal reveal reveal-delay-1">
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots" aria-hidden="true">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <div class="terminal-title">abdullah@uok-devops: ~/portfolio</div>
-              <button class="terminal-reset" id="terminalReset" title="Reset terminal" aria-label="Reset terminal">Reset</button>
-            </div>
-            <div class="terminal-body" id="terminalBody" tabindex="0" aria-live="polite">
-              <div class="term-line">
-                <span class="term-prompt">abdullah@uok:~$</span>
-                <span class="term-cmd">whoami</span>
-              </div>
-              <div class="term-output">
-                Muhammad Abdullah Iqbal &mdash; BSCS Student @ University of Karachi | Aspiring DevOps Engineer
-              </div>
-              <div class="term-line">
-                <span class="term-prompt">abdullah@uok:~$</span>
-                <span class="term-cmd">cat focus.yaml</span>
-              </div>
-              <div class="term-output term-yaml">
-                <span class="y-key">automation:</span> [Bash, Python, GitHub Actions]<br />
-                <span class="y-key">containers:</span> [Docker, Compose, Kubernetes]<br />
-                <span class="y-key">infra:</span> [Linux, Nginx, Terraform, AWS]
-              </div>
-              <div class="term-hint">
-                Type <code>help</code> or click a quick command below:
-              </div>
-            </div>
-            <div class="terminal-quick-cmds">
-              <button type="button" class="quick-cmd" data-cmd="help">help</button>
-              <button type="button" class="quick-cmd" data-cmd="education">education</button>
-              <button type="button" class="quick-cmd" data-cmd="skills">skills</button>
-              <button type="button" class="quick-cmd" data-cmd="projects">projects</button>
-              <button type="button" class="quick-cmd" data-cmd="socials">socials</button>
-              <button type="button" class="quick-cmd" data-cmd="ping">ping</button>
-              <button type="button" class="quick-cmd" data-cmd="clear">clear</button>
-            </div>
-            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
-              <label for="terminalInput" class="sr-only">Terminal command input</label>
-              <span class="term-prompt">abdullah@uok:~$</span>
-              <input type="text" id="terminalInput" class="terminal-input" placeholder="type command (Tab to autocomplete, ↑/↓ history)" spellcheck="false" />
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Education Section -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">01 / ABOUT &amp; EDUCATION</span>
-          <h2 class="section-title">Engineering Reliable Systems from Code to Cloud</h2>
-          <p class="section-subtitle">
-            Combining strong computer science fundamentals with practical DevOps automation.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <div class="glass-card about-bio reveal">
-            <h3>Who I Am</h3>
-            <p>
-              I am <strong>Muhammad Abdullah Iqbal</strong>, a dedicated Bachelor of Science in Computer Science (BSCS)
-              student at the <strong>University of Karachi</strong> with a strong drive toward <strong>DevOps Engineering</strong>
-              and Cloud Infrastructure.
-            </p>
-            <p>
-              While my academic studies ground me in algorithms, operating systems, computer networks, and software
-              engineering, my hands-on focus is automating build pipelines, containerizing applications with Docker,
-              managing Linux environments, and designing reproducible deployments.
-            </p>
-            <div class="about-highlights">
-              <div class="highlight-item">
-                <span class="highlight-icon" aria-hidden="true">&#9881;</span>
-                <div>
-                  <strong>Automation First</strong>
-                  <span>Turning repetitive manual setups into versioned scripts &amp; pipelines.</span>
-                </div>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-icon" aria-hidden="true">&#9729;</span>
-                <div>
-                  <strong>Cloud-Native Mindset</strong>
-                  <span>Designing portable, observable, containerized workloads.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card timeline-card reveal reveal-delay-1">
-            <h3>Academic &amp; DevOps Roadmap</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                  <span class="timeline-badge">University of Karachi</span>
-                  <h4>BS in Computer Science (BSCS)</h4>
-                  <p>
-                    Core coursework in Operating Systems, Computer Networks, Data Structures, DBMS, and Software
-                    Engineering principles.
-                  </p>
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                  <span class="timeline-badge">Systems &amp; Containers</span>
-                  <h4>Linux Administration &amp; Docker</h4>
-                  <p>
-                    Building multi-stage Dockerfiles, orchestrating multi-service stacks with Docker Compose, and
-                    configuring Nginx reverse proxies.
-                  </p>
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                  <span class="timeline-badge">Next Milestone</span>
-                  <h4>Kubernetes, Terraform &amp; Observability</h4>
-                  <p>
-                    Expanding into declarative IaC, Kubernetes cluster workloads, Prometheus/Grafana monitoring, and
-                    production CI/CD best practices.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive CI/CD Pipeline Workflow Section -->
-    <section id="pipeline" class="section section-alt">
-      <div class="container">
-        <div class="section-header section-header-row reveal">
-          <div>
-            <span class="section-tag">02 / DEVOPS WORKFLOW</span>
-            <h2 class="section-title">How I Ship Software</h2>
-            <p class="section-subtitle">
-              Click any stage below or run an automated simulation to inspect the tools and practices I apply.
-            </p>
-          </div>
-          <div class="pipeline-controls">
-            <button type="button" class="btn btn-outline btn-sm" id="simulatePipelineBtn">
-              <span>&#9654; Simulate Pipeline Run</span>
-            </button>
-            <span class="pipeline-run-status" id="pipelineRunStatus" aria-live="polite">Ready</span>
-          </div>
-        </div>
-
-        <div class="pipeline-wrapper reveal">
-          <div class="pipeline-stages" role="tablist" aria-label="CI/CD Pipeline Stages">
-            <button type="button" class="pipeline-stage active" data-stage="code" role="tab" aria-selected="true">
-              <span class="stage-num">01</span>
-              <span class="stage-name">Code &amp; Lint</span>
-              <span class="stage-status">Git</span>
-            </button>
-            <div class="pipeline-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
-
-            <button type="button" class="pipeline-stage" data-stage="build" role="tab" aria-selected="false">
-              <span class="stage-num">02</span>
-              <span class="stage-name">CI Build &amp; Test</span>
-              <span class="stage-status">Actions</span>
-            </button>
-            <div class="pipeline-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
-
-            <button type="button" class="pipeline-stage" data-stage="container" role="tab" aria-selected="false">
-              <span class="stage-num">03</span>
-              <span class="stage-name">Containerize</span>
-              <span class="stage-status">Docker</span>
-            </button>
-            <div class="pipeline-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
-
-            <button type="button" class="pipeline-stage" data-stage="deploy" role="tab" aria-selected="false">
-              <span class="stage-num">04</span>
-              <span class="stage-name">Deploy &amp; Monitor</span>
-              <span class="stage-status">Linux / Cloud</span>
-            </button>
-          </div>
-
-          <div class="glass-card pipeline-detail" id="pipelineDetail" role="tabpanel">
-            <div class="pipeline-detail-header">
-              <span class="detail-badge" id="stageBadge">Stage 01 &bull; Source Control</span>
-              <h3 id="stageTitle">Version Control &amp; Clean Commits</h3>
-            </div>
-            <p id="stageDesc">
-              Structured branching workflows, meaningful commit history, environment variable hygiene (.env separation),
-              and pre-merge automated linting to catch issues before code enters CI.
-            </p>
-            <div class="stage-tools" id="stageTools">
-              <span class="tech-tag">Git</span>
-              <span class="tech-tag">GitHub</span>
-              <span class="tech-tag">ShellCheck</span>
-              <span class="tech-tag">Branch Protection</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Skills Section -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">03 / TECHNICAL STACK</span>
-          <h2 class="section-title">Tools &amp; Technologies</h2>
-          <p class="section-subtitle">
-            Filter by domain to explore my current DevOps and Computer Science toolkit.
-          </p>
-        </div>
-
-        <div class="skills-toolbar reveal">
-          <div class="filter-bar" role="group" aria-label="Filter skills by category">
-            <button type="button" class="filter-btn active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="devops">CI/CD &amp; Containers</button>
-            <button type="button" class="filter-btn" data-filter="systems">Linux &amp; Cloud</button>
-            <button type="button" class="filter-btn" data-filter="code">Code &amp; CS Core</button>
-          </div>
-          <div class="search-box">
-            <label for="skillSearch" class="sr-only">Search skills</label>
-            <input type="search" id="skillSearch" placeholder="Search tools (e.g. Docker, Bash, AWS)..." autocomplete="off" />
-          </div>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid">
-          <article class="glass-card skill-card reveal" data-category="systems">
-            <div class="skill-top">
-              <span class="skill-icon">&gt;_</span>
-              <span class="skill-level">Core</span>
-            </div>
-            <h3>Linux &amp; Shell Scripting</h3>
-            <p>Ubuntu/Debian CLI, systemd services, permissions, process monitoring, cron jobs, and Bash automation scripts.</p>
-            <div class="skill-meter" aria-label="Focus level: Core"><span style="width: 88%"></span></div>
-            <div class="skill-tags">
-              <span>Ubuntu</span><span>Bash</span><span>SSH</span><span>systemd</span>
-            </div>
-          </article>
-
-          <article class="glass-card skill-card reveal" data-category="devops">
-            <div class="skill-top">
-              <span class="skill-icon">&#9635;</span>
-              <span class="skill-level">Core</span>
-            </div>
-            <h3>Docker &amp; Containers</h3>
-            <p>Multi-stage Dockerfiles, image optimization, container networking, volumes, and multi-container Docker Compose stacks.</p>
-            <div class="skill-meter" aria-label="Focus level: Core"><span style="width: 85%"></span></div>
-            <div class="skill-tags">
-              <span>Docker</span><span>Compose</span><span>Registries</span>
-            </div>
-          </article>
-
-          <article class="glass-card skill-card reveal" data-category="devops">
-            <div class="skill-top">
-              <span class="skill-icon">&#8635;</span>
-              <span class="skill-level">Core</span>
-            </div>
-            <h3>Git &amp; CI/CD Pipelines</h3>
-            <p>Automated testing, build workflows, artifact publishing, and zero-touch static/container deployments via GitHub Actions.</p>
-            <div class="skill-meter" aria-label="Focus level: Core"><span style="width: 86%"></span></div>
-            <div class="skill-tags">
-              <span>Git</span><span>GitHub Actions</span><span>YAML</span>
-            </div>
-          </article>
-
-          <article class="glass-card skill-card reveal" data-category="systems">
-            <div class="skill-top">
-              <span class="skill-icon">&#9729;</span>
-              <span class="skill-level">Growing</span>
-            </div>
-            <h3>Cloud &amp; Infrastructure as Code</h3>
-            <p>Provisioning compute, networking, and security groups declaratively with Terraform and AWS foundational services.</p>
-            <div class="skill-meter" aria-label="Focus level: Growing"><span style="width: 70%"></span></div>
-            <div class="skill-tags">
-              <span>AWS</span><span>Terraform</span><span>Nginx</span><span>DNS</span>
-            </div>
-          </article>
-
-          <article class="glass-card skill-card reveal" data-category="devops">
-            <div class="skill-top">
-              <span class="skill-icon">&#9096;</span>
-              <span class="skill-level">Learning</span>
-            </div>
-            <h3>Orchestration &amp; Monitoring</h3>
-            <p>Kubernetes Pods, Deployments, Services, and basic metrics/logging visibility with Prometheus &amp; Grafana.</p>
-            <div class="skill-meter" aria-label="Focus level: Learning"><span style="width: 60%"></span></div>
-            <div class="skill-tags">
-              <span>Kubernetes</span><span>Prometheus</span><span>Grafana</span>
-            </div>
-          </article>
-
-          <article class="glass-card skill-card reveal" data-category="code">
-            <div class="skill-top">
-              <span class="skill-icon">{}</span>
-              <span class="skill-level">BSCS Core</span>
-            </div>
-            <h3>Programming &amp; Web Foundations</h3>
-            <p>Scripting automation tools in Python and JavaScript alongside CS foundations in C++, OOP, DSA, and SQL.</p>
-            <div class="skill-meter" aria-label="Focus level: BSCS Core"><span style="width: 84%"></span></div>
-            <div class="skill-tags">
-              <span>Python</span><span>JavaScript</span><span>C++</span><span>SQL</span>
-            </div>
-          </article>
-        </div>
-        <p class="empty-filter-msg hidden" id="skillsEmptyMsg">No matching skills found. Try clearing your search filter.</p>
-      </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">04 / FEATURED PROJECTS</span>
-          <h2 class="section-title">DevOps Labs &amp; Engineering Builds</h2>
-          <p class="section-subtitle">
-            Hands-on projects demonstrating automation, containerization, and resilient web delivery.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
-          <button type="button" class="proj-filter-btn active" data-proj-filter="all">All Projects</button>
-          <button type="button" class="proj-filter-btn" data-proj-filter="cicd">CI/CD &amp; Automation</button>
-          <button type="button" class="proj-filter-btn" data-proj-filter="containers">Containers &amp; Infra</button>
-          <button type="button" class="proj-filter-btn" data-proj-filter="scripting">Linux &amp; Scripting</button>
-        </div>
-
-        <div class="projects-grid">
-          <article class="glass-card project-card reveal" data-proj-category="cicd">
-            <div class="project-header">
-              <span class="project-type">CI/CD Pipeline</span>
-              <span class="project-badge">GitHub Actions</span>
-            </div>
-            <h3>Automated Docker CI/CD Pipeline</h3>
-            <p>
-              End-to-end GitHub Actions workflow that runs automated tests, lints code, builds slim multi-stage Docker
-              images, and pushes tagged releases automatically on every main branch merge.
-            </p>
-            <div class="project-tech">
-              <span>GitHub Actions</span>
-              <span>Docker</span>
-              <span>YAML</span>
-              <span>Nginx</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn-link view-arch-btn" data-project="cicd-pipeline">
-                View Architecture &rarr;
-              </button>
-              <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn-link">
-                GitHub &nearr;
-              </a>
-            </div>
-          </article>
-
-          <article class="glass-card project-card reveal reveal-delay-1" data-proj-category="containers">
-            <div class="project-header">
-              <span class="project-type">Reverse Proxy &amp; Stack</span>
-              <span class="project-badge">Docker Compose</span>
-            </div>
-            <h3>Containerized Multi-Tier Web Stack</h3>
-            <p>
-              Isolated backend API, PostgreSQL database with persistent volumes, and Nginx reverse proxy configured
-              with custom health checks and internal Docker bridge networking.
-            </p>
-            <div class="project-tech">
-              <span>Docker Compose</span>
-              <span>Nginx</span>
-              <span>PostgreSQL</span>
-              <span>Linux</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn-link view-arch-btn" data-project="multi-tier">
-                View Architecture &rarr;
-              </button>
-              <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn-link">
-                GitHub &nearr;
-              </a>
-            </div>
-          </article>
-
-          <article class="glass-card project-card reveal reveal-delay-2" data-proj-category="scripting">
-            <div class="project-header">
-              <span class="project-type">System Automation</span>
-              <span class="project-badge">Bash &amp; Python</span>
-            </div>
-            <h3>Linux Server Health &amp; Backup CLI</h3>
-            <p>
-              Lightweight Bash and Python utility for monitoring CPU, memory, and disk thresholds, rotating compressed
-              backups, and logging structured alerts via systemd timers.
-            </p>
-            <div class="project-tech">
-              <span>Bash</span>
-              <span>Python</span>
-              <span>systemd</span>
-              <span>Cron</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn-link view-arch-btn" data-project="server-health">
-                View Architecture &rarr;
-              </button>
-              <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn-link">
-                GitHub &nearr;
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="projects-footer reveal">
-          <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            <span>View All Repositories on GitHub</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <a href="#signature-scroll" class="scroll-cue reveal-fade delay-6">
+            <span class="scroll-line" aria-hidden="true"></span>
+            <span class="scroll-label">SCROLL TO EXPLORE</span>
           </a>
         </div>
+
+        <div class="hero-right">
+          <figure class="hero-photo-frame reveal-curtain">
+            <img
+              src="assets/hero-infrastructure.jpg"
+              alt="Minimalist travertine architectural corridor housing a matte-black modular server rack monolith"
+              class="hero-photo"
+              id="heroPhoto"
+            />
+            <figcaption class="photo-caption">
+              <span>FIG. 01</span>
+              <span>MODULAR INFRASTRUCTURE &amp; ARCHITECTURAL ORDER</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">05 / CONNECT</span>
-          <h2 class="section-title">Let&apos;s Build &amp; Automate Together</h2>
-          <p class="section-subtitle">
-            Open to DevOps internships, junior cloud/systems roles, and technical collaborations.
-          </p>
-        </div>
+    <!-- ================================================================
+         02. SIGNATURE SCROLL ANIMATION — Blueprint to Reality Sequence
+         ================================================================ -->
+    <section id="signature-scroll" class="signature-section" aria-label="Scroll-Driven Engineering Sequence">
+      <div class="signature-sticky">
+        <div class="container signature-grid">
+          <!-- Left: Editorial Chapters Scrubbed by Scroll -->
+          <div class="signature-narrative">
+            <div class="section-index">SIGNATURE PROCESS &mdash; <span id="scrollStepNum">01</span> / 04</div>
+            <h2 class="signature-heading" id="scrollHeading">
+              From architectural schematic to resilient runtime.
+            </h2>
+            <p class="signature-copy" id="scrollCopy">
+              Every reliable deployment starts like a structural drawing: clear boundaries, deterministic dependencies,
+              and versioned intent before a single server spins up.
+            </p>
 
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <div class="glass-card contact-card static-card">
-              <div class="contact-icon">in</div>
-              <div class="contact-card-body">
-                <h3>LinkedIn</h3>
-                <p>linkedin.com/in/muhammadabdullahiqbal</p>
-                <div class="contact-mini-actions">
-                  <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="contact-action">Open Profile &nearr;</a>
-                  <button type="button" class="copy-link-btn" data-copy="https://www.linkedin.com/in/muhammadabdullahiqbal/">Copy URL</button>
-                </div>
-              </div>
+            <div class="signature-chapters" role="tablist" aria-label="Deployment Architecture Layers">
+              <button type="button" class="chapter-row active" data-step="0" role="tab" aria-selected="true">
+                <span class="chapter-num">01</span>
+                <span class="chapter-title">Source &amp; Specification</span>
+                <span class="chapter-spec">Git / Branch Hygiene</span>
+              </button>
+              <button type="button" class="chapter-row" data-step="1" role="tab" aria-selected="false">
+                <span class="chapter-num">02</span>
+                <span class="chapter-title">Continuous Verification</span>
+                <span class="chapter-spec">GitHub Actions / Linting</span>
+              </button>
+              <button type="button" class="chapter-row" data-step="2" role="tab" aria-selected="false">
+                <span class="chapter-num">03</span>
+                <span class="chapter-title">Container Topology</span>
+                <span class="chapter-spec">Docker / Multi-Stage</span>
+              </button>
+              <button type="button" class="chapter-row" data-step="3" role="tab" aria-selected="false">
+                <span class="chapter-num">04</span>
+                <span class="chapter-title">Cloud &amp; Observability</span>
+                <span class="chapter-spec">Linux / Nginx / Metrics</span>
+              </button>
             </div>
 
-            <div class="glass-card contact-card static-card">
-              <div class="contact-icon">GH</div>
-              <div class="contact-card-body">
-                <h3>GitHub</h3>
-                <p>github.com/abdullahiqbal0995-droid</p>
-                <div class="contact-mini-actions">
-                  <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="contact-action">Explore Repos &nearr;</a>
-                  <button type="button" class="copy-link-btn" data-copy="https://github.com/abdullahiqbal0995-droid">Copy URL</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="glass-card contact-card static-card">
-              <div class="contact-icon">KU</div>
-              <div>
-                <h3>University of Karachi</h3>
-                <p>BSCS Student &bull; Karachi, Pakistan</p>
-                <span class="contact-action">Aspiring DevOps Engineer</span>
-              </div>
+            <div class="scrub-meter">
+              <span class="scrub-label">SEQUENCE PROGRESS</span>
+              <div class="scrub-track"><div class="scrub-fill" id="scrubFill"></div></div>
+              <span class="scrub-pct" id="scrubPct">00%</span>
             </div>
           </div>
 
-          <form class="glass-card contact-form reveal reveal-delay-1" id="contactForm" novalidate>
-            <h3>Send a Quick Message</h3>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="senderName">Your Name</label>
-                <input type="text" id="senderName" name="name" placeholder="e.g. Ali Raza" required />
+          <!-- Right: Scroll-Scrubbed Blueprint-to-Photograph Frame -->
+          <div class="signature-stage">
+            <div class="stage-frame" id="stageFrame">
+              <!-- Layer 1: Architectural DevOps Blueprint SVG -->
+              <svg class="blueprint-svg" id="blueprintSvg" viewBox="0 0 600 720" fill="none" aria-hidden="true">
+                <!-- Architectural Grid Rules -->
+                <rect x="30" y="30" width="540" height="660" stroke="#141413" stroke-opacity="0.22" stroke-width="1"/>
+                <line x1="30" y1="195" x2="570" y2="195" stroke="#141413" stroke-opacity="0.14" stroke-dasharray="4 6"/>
+                <line x1="30" y1="360" x2="570" y2="360" stroke="#141413" stroke-opacity="0.14" stroke-dasharray="4 6"/>
+                <line x1="30" y1="525" x2="570" y2="525" stroke="#141413" stroke-opacity="0.14" stroke-dasharray="4 6"/>
+                <line x1="210" y1="30" x2="210" y2="690" stroke="#141413" stroke-opacity="0.12"/>
+                <line x1="390" y1="30" x2="390" y2="690" stroke="#141413" stroke-opacity="0.12"/>
+
+                <!-- Drawn Topology Paths -->
+                <rect class="bp-draw" x="110" y="105" width="380" height="110" stroke="#141413" stroke-width="1.5"/>
+                <rect class="bp-draw" x="145" y="265" width="310" height="125" stroke="#141413" stroke-width="1.5"/>
+                <rect class="bp-draw" x="110" y="445" width="175" height="145" stroke="#141413" stroke-width="1.5"/>
+                <rect class="bp-draw" x="315" y="445" width="175" height="145" stroke="#141413" stroke-width="1.5"/>
+
+                <!-- Connecting Conduits -->
+                <path class="bp-draw" d="M300 215 V265 M300 390 V418 H197 V445 M300 418 H402 V445" stroke="#141413" stroke-width="1.5"/>
+                <circle class="bp-draw" cx="300" cy="215" r="5" fill="#F6F4EF" stroke="#141413" stroke-width="1.5"/>
+                <circle class="bp-draw" cx="300" cy="390" r="5" fill="#F6F4EF" stroke="#141413" stroke-width="1.5"/>
+                <circle class="bp-draw" cx="197" cy="445" r="5" fill="#F6F4EF" stroke="#141413" stroke-width="1.5"/>
+                <circle class="bp-draw" cx="402" cy="445" r="5" fill="#F6F4EF" stroke="#141413" stroke-width="1.5"/>
+
+                <!-- Technical Callouts -->
+                <text x="128" y="136" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">01 // INGRESS &amp; TLS PROXY (NGINX)</text>
+                <text x="128" y="178" font-family="JetBrains Mono, monospace" font-size="10" fill="#78736A">PORT 443 -&gt; INTERNAL BRIDGE NETWORK</text>
+
+                <text x="163" y="298" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">02 // CI/CD &amp; CONTAINER RUNTIME</text>
+                <text x="163" y="340" font-family="JetBrains Mono, monospace" font-size="10" fill="#78736A">MULTI-STAGE DOCKERFILE + GITHUB ACTIONS</text>
+
+                <text x="126" y="482" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">03 // DATA</text>
+                <text x="126" y="520" font-family="JetBrains Mono, monospace" font-size="10" fill="#78736A">VOLUMES</text>
+
+                <text x="331" y="482" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">04 // HEALTH</text>
+                <text x="331" y="520" font-family="JetBrains Mono, monospace" font-size="10" fill="#78736A">SYSTEMD / LOGS</text>
+              </svg>
+
+              <!-- Layer 2: Physical Infrastructure Photograph Wiped In on Scroll -->
+              <div class="reality-reveal" id="realityReveal">
+                <img
+                  src="assets/project-pipeline.jpg"
+                  alt="Precision matte-black server hardware and braided patch cables in soft studio light"
+                  class="reality-photo"
+                />
               </div>
-              <div class="form-group">
-                <label for="inquiryTopic">Topic</label>
-                <select id="inquiryTopic" name="topic">
-                  <option value="DevOps Internship / Junior Role">DevOps Internship / Junior Role</option>
-                  <option value="Project Collaboration">Project Collaboration</option>
-                  <option value="Cloud / Linux Automation">Cloud / Linux Automation</option>
-                  <option value="General Inquiry">General Inquiry</option>
-                </select>
+
+              <!-- Architectural Wipe Hairline -->
+              <div class="wipe-rule" id="wipeRule" aria-hidden="true">
+                <span class="wipe-tag" id="wipeTag">SCHEMATIC &harr; INFRASTRUCTURE</span>
               </div>
             </div>
-            <div class="form-group">
-              <label for="senderEmail">Your Email</label>
-              <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required />
+            <div class="photo-caption">
+              <span>PLATE 02</span>
+              <span>SCROLL-LINKED BLUEPRINT TO PRODUCTION TRANSITION</span>
             </div>
-            <div class="form-group">
-              <label for="senderMessage">Message</label>
-              <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about an opportunity, project, or DevOps discussion..." required></textarea>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">
-                <span>Copy Formatted Message</span>
-              </button>
-              <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                <span>Message on LinkedIn &nearr;</span>
-              </a>
-            </div>
-            <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. PROJECTS SECTION — Editorial Case Studies
+         ================================================================ -->
+    <section id="projects" class="section border-top-section">
+      <div class="container">
+        <div class="section-header-editorial reveal-on-scroll">
+          <div>
+            <span class="section-index">01 / SELECTED WORK</span>
+            <h2 class="section-title">Systems &amp; Infrastructure Builds</h2>
+          </div>
+          <div class="editorial-filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-link active" data-filter="all">All (03)</button>
+            <button type="button" class="filter-link" data-filter="cicd">CI/CD</button>
+            <button type="button" class="filter-link" data-filter="containers">Containers</button>
+            <button type="button" class="filter-link" data-filter="automation">Automation</button>
+          </div>
+        </div>
+
+        <div class="projects-editorial">
+          <!-- Project 01 -->
+          <article class="project-row reveal-on-scroll" data-category="cicd">
+            <div class="project-visual reveal-curtain">
+              <img src="assets/project-pipeline.jpg" alt="Automated Docker CI/CD server hardware" loading="lazy" />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>01 / CI/CD WORKFLOW</span>
+                <span>GITHUB ACTIONS &bull; DOCKER</span>
+              </div>
+              <h3>Automated Docker CI/CD Pipeline</h3>
+              <p>
+                End-to-end continuous integration workflow designed to eliminate manual server builds. Runs automated
+                linting and tests, constructs slim multi-stage container images, and tags immutable releases on every
+                push to main.
+              </p>
+              <div class="project-specs">
+                <div><span>PIPELINE</span><strong>GitHub Actions YAML</strong></div>
+                <div><span>PACKAGING</span><strong>Multi-Stage Dockerfile</strong></div>
+              </div>
+              <div class="project-footer-links">
+                <button type="button" class="btn-editorial btn-sm open-case-btn" data-case="cicd">INSPECT ARCHITECTURE</button>
+                <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="link-quiet">View on GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-row project-row-reverse reveal-on-scroll" data-category="containers">
+            <div class="project-visual reveal-curtain">
+              <img src="assets/project-cloud.jpg" alt="Modular architectural colonnade representing multi-tier cloud stack" loading="lazy" />
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>02 / CONTAINER ARCHITECTURE</span>
+                <span>DOCKER COMPOSE &bull; NGINX</span>
+              </div>
+              <h3>Containerized Multi-Tier Web Stack</h3>
+              <p>
+                Reproducible local and staging topology isolating an Nginx reverse proxy, application service, and
+                persistent PostgreSQL volume inside a private bridge network governed by healthchecks.
+              </p>
+              <div class="project-specs">
+                <div><span>INGRESS</span><strong>Nginx Reverse Proxy</strong></div>
+                <div><span>ISOLATION</span><strong>Private Bridge Network</strong></div>
+              </div>
+              <div class="project-footer-links">
+                <button type="button" class="btn-editorial btn-sm open-case-btn" data-case="compose">INSPECT ARCHITECTURE</button>
+                <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="link-quiet">View on GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-row project-row-compact reveal-on-scroll" data-category="automation">
+            <div class="project-blueprint-tile">
+              <span class="tile-label">SYSTEM SCRIPT // BASH &amp; PYTHON</span>
+              <pre><code>#!/usr/bin/env bash
+set -euo pipefail
+# Monitor host metrics &amp; rotate backups
+df -P / | awk 'NR==2 {print $5}'</code></pre>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span>03 / LINUX AUTOMATION</span>
+                <span>BASH &bull; PYTHON &bull; SYSTEMD</span>
+              </div>
+              <h3>Linux Server Health &amp; Backup CLI</h3>
+              <p>
+                Scheduled operational utility that inspects CPU, memory, and disk thresholds, compresses configuration
+                directories into dated archives, enforces retention windows, and emits structured logs via systemd timers.
+              </p>
+              <div class="project-specs">
+                <div><span>SCHEDULER</span><strong>systemd Timers</strong></div>
+                <div><span>SAFETY</span><strong>Strict Fail-Loud Mode</strong></div>
+              </div>
+              <div class="project-footer-links">
+                <button type="button" class="btn-editorial btn-sm open-case-btn" data-case="health">INSPECT ARCHITECTURE</button>
+                <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="link-quiet">View on GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. EXPERTISE SECTION — Architectural Index Ledger
+         ================================================================ -->
+    <section id="expertise" class="section border-top-section section-stone">
+      <div class="container">
+        <div class="section-header-editorial reveal-on-scroll">
+          <div>
+            <span class="section-index">02 / TECHNICAL EXPERTISE</span>
+            <h2 class="section-title">Disciplines &amp; Tooling</h2>
+          </div>
+          <p class="section-lead">
+            A structured foundation combining Computer Science theory with practical Linux, container, and automation tooling.
+          </p>
+        </div>
+
+        <div class="ledger-list">
+          <div class="ledger-row reveal-on-scroll">
+            <span class="ledger-num">01</span>
+            <h3 class="ledger-title">Linux &amp; Shell Scripting</h3>
+            <p class="ledger-desc">Ubuntu/Debian administration, systemd units, SSH hardening, process inspection, and Bash automation.</p>
+            <span class="ledger-tags">Ubuntu &bull; Bash &bull; systemd &bull; SSH</span>
+          </div>
+
+          <div class="ledger-row reveal-on-scroll">
+            <span class="ledger-num">02</span>
+            <h3 class="ledger-title">Containers &amp; Packaging</h3>
+            <p class="ledger-desc">Multi-stage Dockerfiles, image minimization, container networking, persistent volumes, and Docker Compose.</p>
+            <span class="ledger-tags">Docker &bull; Compose &bull; Registries</span>
+          </div>
+
+          <div class="ledger-row reveal-on-scroll">
+            <span class="ledger-num">03</span>
+            <h3 class="ledger-title">CI/CD &amp; Version Control</h3>
+            <p class="ledger-desc">Automated testing pipelines, YAML workflow orchestration, branch discipline, and zero-touch GitHub Pages &amp; container releases.</p>
+            <span class="ledger-tags">Git &bull; GitHub Actions &bull; YAML</span>
+          </div>
+
+          <div class="ledger-row reveal-on-scroll">
+            <span class="ledger-num">04</span>
+            <h3 class="ledger-title">Cloud &amp; Infrastructure as Code</h3>
+            <p class="ledger-desc">Declarative provisioning concepts with Terraform, AWS foundational services, Nginx reverse proxies, and DNS routing.</p>
+            <span class="ledger-tags">AWS &bull; Terraform &bull; Nginx &bull; DNS</span>
+          </div>
+
+          <div class="ledger-row reveal-on-scroll">
+            <span class="ledger-num">05</span>
+            <h3 class="ledger-title">Orchestration &amp; Observability</h3>
+            <p class="ledger-desc">Developing practical fluency in Kubernetes workloads, cluster services, and metrics visibility with Prometheus &amp; Grafana.</p>
+            <span class="ledger-tags">Kubernetes &bull; Prometheus &bull; Grafana</span>
+          </div>
+
+          <div class="ledger-row reveal-on-scroll">
+            <span class="ledger-num">06</span>
+            <h3 class="ledger-title">Computer Science &amp; Scripting</h3>
+            <p class="ledger-desc">Automation scripting in Python and JavaScript built atop core CS coursework in C++, algorithms, OS, and SQL.</p>
+            <span class="ledger-tags">Python &bull; JavaScript &bull; C++ &bull; SQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. ABOUT SECTION — Studio Profile
+         ================================================================ -->
+    <section id="about" class="section border-top-section">
+      <div class="container about-editorial-grid">
+        <div class="about-visual reveal-curtain">
+          <img
+            src="assets/about-studio.jpg"
+            alt="Minimalist engineering desk in warm morning daylight"
+            loading="lazy"
+          />
+          <div class="photo-caption">
+            <span>FIG. 03</span>
+            <span>KARACHI, PAKISTAN &mdash; BSCS STUDIO</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal-on-scroll">
+          <span class="section-index">03 / ABOUT</span>
+          <h2 class="section-title">Treating infrastructure with architectural discipline.</h2>
+          <p class="about-paragraph">
+            I am <strong>Muhammad Abdullah Iqbal</strong>, an undergraduate pursuing a Bachelor of Science in Computer
+            Science (BSCS) at the <strong>University of Karachi</strong>, focused on becoming a reliable
+            <strong>DevOps Engineer</strong>.
+          </p>
+          <p class="about-paragraph">
+            Rather than viewing software development and operations as separate worlds, I study how operating systems,
+            computer networks, containerization, and automated CI/CD pipelines come together to turn source code into
+            predictable, maintainable systems.
+          </p>
+
+          <dl class="spec-sheet">
+            <div class="spec-row">
+              <dt>INSTITUTION</dt>
+              <dd>University of Karachi</dd>
+            </div>
+            <div class="spec-row">
+              <dt>DEGREE</dt>
+              <dd>B.S. in Computer Science (BSCS)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>FOCUS</dt>
+              <dd>DevOps, Cloud Infrastructure &amp; Automation</dd>
+            </div>
+            <div class="spec-row">
+              <dt>STATUS</dt>
+              <dd>Open to DevOps Internships &amp; Collaborations</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. JOURNEY SECTION — Academic & Engineering Chronology
+         ================================================================ -->
+    <section id="journey" class="section border-top-section section-stone">
+      <div class="container">
+        <div class="section-header-editorial reveal-on-scroll">
+          <div>
+            <span class="section-index">04 / JOURNEY</span>
+            <h2 class="section-title">Progression &amp; Milestones</h2>
+          </div>
+          <p class="section-lead">
+            Building from foundational computer science toward production cloud automation.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-step reveal-on-scroll">
+            <span class="journey-phase">PHASE 01</span>
+            <h3>Computer Science Foundations</h3>
+            <p class="journey-org">University of Karachi &bull; BSCS</p>
+            <p>
+              Building analytical rigor across Data Structures, Operating Systems, Computer Networks, Database Systems,
+              and Software Engineering.
+            </p>
+          </article>
+
+          <article class="journey-step reveal-on-scroll">
+            <span class="journey-phase">PHASE 02</span>
+            <h3>Linux &amp; Container Systems</h3>
+            <p class="journey-org">Hands-On Infrastructure Labs</p>
+            <p>
+              Transitioning from local scripts to reproducible environments with Ubuntu CLI, Bash automation, Nginx,
+              Dockerfiles, and Docker Compose.
+            </p>
+          </article>
+
+          <article class="journey-step reveal-on-scroll">
+            <span class="journey-phase">PHASE 03</span>
+            <h3>CI/CD &amp; Declarative Cloud</h3>
+            <p class="journey-org">Modern Deployment Workflows</p>
+            <p>
+              Automating builds and deployments via GitHub Actions while expanding into Terraform Infrastructure as Code
+              and AWS cloud primitives.
+            </p>
+          </article>
+
+          <article class="journey-step reveal-on-scroll">
+            <span class="journey-phase">PHASE 04</span>
+            <h3>Orchestration &amp; Reliability</h3>
+            <p class="journey-org">Ongoing Focus</p>
+            <p>
+              Deepening practical knowledge of Kubernetes cluster architecture, service discovery, and observability
+              through Prometheus and Grafana.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         07. CONTACT SECTION — Correspondence
+         ================================================================ -->
+    <section id="contact" class="section border-top-section">
+      <div class="container contact-editorial-grid">
+        <div class="contact-left reveal-on-scroll">
+          <span class="section-index">05 / CONTACT</span>
+          <h2 class="contact-headline">Let&apos;s build systems that scale with clarity.</h2>
+          <p class="contact-copy">
+            Available for DevOps internships, cloud engineering discussions, and open-source or academic collaborations.
+          </p>
+
+          <div class="contact-directory">
+            <div class="directory-row">
+              <span>LINKEDIN</span>
+              <div class="directory-actions">
+                <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/muhammadabdullahiqbal &nearr;
+                </a>
+                <button type="button" class="copy-quiet" data-copy="https://www.linkedin.com/in/muhammadabdullahiqbal/">Copy</button>
+              </div>
+            </div>
+            <div class="directory-row">
+              <span>GITHUB</span>
+              <div class="directory-actions">
+                <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer">
+                  github.com/abdullahiqbal0995-droid &nearr;
+                </a>
+                <button type="button" class="copy-quiet" data-copy="https://github.com/abdullahiqbal0995-droid">Copy</button>
+              </div>
+            </div>
+            <div class="directory-row">
+              <span>LIVE SITE</span>
+              <div class="directory-actions">
+                <a href="https://abdullahiqbal0995-droid.github.io/" target="_blank" rel="noopener noreferrer">
+                  abdullahiqbal0995-droid.github.io &nearr;
+                </a>
+                <button type="button" class="copy-quiet" data-copy="https://abdullahiqbal0995-droid.github.io/">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-editorial-form reveal-on-scroll" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="senderName">NAME</label>
+            <input type="text" id="senderName" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-field">
+            <label for="senderEmail">EMAIL</label>
+            <input type="email" id="senderEmail" name="email" placeholder="you@domain.com" required />
+          </div>
+          <div class="form-field">
+            <label for="inquiryTopic">SUBJECT</label>
+            <select id="inquiryTopic" name="topic">
+              <option value="DevOps Internship / Role">DevOps Internship / Junior Role</option>
+              <option value="Project Collaboration">Project Collaboration</option>
+              <option value="Infrastructure / Automation">Infrastructure / Automation</option>
+              <option value="General Correspondence">General Correspondence</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="senderMessage">MESSAGE</label>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Share details about your team, role, or project..." required></textarea>
+          </div>
+          <div class="form-submit-row">
+            <button type="submit" class="btn-editorial">COPY FORMATTED INQUIRY</button>
+            <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer" class="link-quiet">
+              Message on LinkedIn &nearr;
+            </a>
+          </div>
+          <p class="form-feedback" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <!-- Minimal Studio Footer -->
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <p>
-        &copy; <span id="currentYear"></span> <strong>Muhammad Abdullah Iqbal</strong> &mdash; University of Karachi BSCS &bull; Aspiring DevOps Engineer
-      </p>
-      <div class="footer-links">
+      <div class="footer-brand">
+        <span>&copy; <span id="currentYear"></span> MUHAMMAD ABDULLAH IQBAL</span>
+        <span class="footer-sep">&mdash;</span>
+        <span>UNIVERSITY OF KARACHI BSCS</span>
+      </div>
+      <div class="footer-nav">
         <a href="https://www.linkedin.com/in/muhammadabdullahiqbal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#home" class="back-to-top" aria-label="Back to top">&uarr; Top</a>
+        <a href="#top">Top &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <!-- Architecture & Snippet Modal -->
-  <div class="modal-backdrop" id="archModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card glass-card">
-      <div class="modal-header">
+  <!-- Editorial Architecture Case Study Modal -->
+  <div class="case-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+    <div class="case-dialog">
+      <div class="case-header">
         <div>
-          <span class="detail-badge" id="modalBadge">Architecture Overview</span>
-          <h3 id="modalTitle">Project Architecture</h3>
+          <span class="section-index" id="caseIndex">01 / ARCHITECTURE</span>
+          <h3 class="case-title" id="caseTitle">Project Title</h3>
         </div>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+        <button type="button" class="case-close" id="caseClose" aria-label="Close">&times;</button>
       </div>
-      <div class="modal-tabs" role="tablist" aria-label="Architecture view options">
-        <button type="button" class="modal-tab active" data-modal-tab="overview" role="tab" aria-selected="true">Architecture Flow</button>
-        <button type="button" class="modal-tab" data-modal-tab="snippet" role="tab" aria-selected="false">Config Snippet</button>
-      </div>
-      <div class="modal-body">
-        <div id="modalOverviewPane">
-          <p id="modalSummary"></p>
-          <div class="arch-flow" id="modalFlow"></div>
-          <ul class="arch-highlights" id="modalHighlights"></ul>
+      <p class="case-summary" id="caseSummary"></p>
+      <div class="case-flow" id="caseFlow"></div>
+      <div class="case-snippet-wrap">
+        <div class="case-snippet-head">
+          <span id="caseFilename">workflow.yml</span>
+          <button type="button" class="copy-quiet" id="copyCaseSnippet">Copy</button>
         </div>
-        <div id="modalSnippetPane" class="hidden">
-          <div class="snippet-toolbar">
-            <span class="snippet-filename" id="modalSnippetFile">workflow.yml</span>
-            <button type="button" class="copy-link-btn" id="copySnippetBtn">Copy Snippet</button>
-          </div>
-          <pre class="snippet-pre"><code id="modalSnippetCode"></code></pre>
-        </div>
+        <pre class="case-snippet"><code id="caseCode"></code></pre>
       </div>
-      <div class="modal-footer">
-        <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open GitHub Profile &nearr;</a>
-        <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button>
+      <div class="case-footer">
+        <a href="https://github.com/abdullahiqbal0995-droid" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-sm">VIEW ON GITHUB &nearr;</a>
+        <button type="button" class="link-quiet" id="caseCloseBtn">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Floating Back-to-Top Button -->
-  <a href="#home" class="floating-top-btn" id="floatingTopBtn" aria-label="Scroll back to top" title="Back to top">&uarr;</a>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Quiet Editorial Toast -->
+  <div class="editorial-toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>
